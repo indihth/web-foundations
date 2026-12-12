@@ -1,0 +1,83 @@
+name: Content backup
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Snapshot changed guide JSON + changelog
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          STAMP="$(date -u +%Y-%m-%d-%H%M%S)-${SHORT_SHA}"
+          SUBJECT="$(git log -1 --pretty=%s)"
+
+          if [ -z "${BEFORE:-}" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            RANGE="HEAD~1...HEAD"
+          else
+            RANGE="${BEFORE}...HEAD"
+          fi
+
+          CHANGED="$(git diff --name-only "$RANGE" -- \
+            content/helpers-steps.json content/dom-steps.json || true)"
+
+          COPIED=""
+          for f in content/helpers-steps.json content/dom-steps.json; do
+            if printf '%s\n' "$CHANGED" | grep -qx "$f"; then
+              mkdir -p "backups/${STAMP}"
+              cp "$f" "backups/${STAMP}/"
+              COPIED="${COPIED:+$COPIED, }$(basename "$f")"
+            fi
+          done
+
+          if [ -z "$COPIED" ]; then
+            echo "No guide JSON in this push; skipping."
+            exit 0
+          fi
+
+          {
+            echo "## $(date -u +'%Y-%m-%d %H:%M') UTC — ${SHORT_SHA}"
+            echo
+            echo "- Commit: ${SUBJECT}"
+            echo "- Files: ${COPIED}"
+            echo "- Snapshot: backups/${STAMP}/"
+            echo
+          } > /tmp/changelog-entry.md
+
+          if [ -f CHANGELOG.md ]; then
+            {
+              head -n 2 CHANGELOG.md
+              cat /tmp/changelog-entry.md
+              tail -n +3 CHANGELOG.md
+            } > /tmp/CHANGELOG.md
+            mv /tmp/CHANGELOG.md CHANGELOG.md
+          else
+            {
+              echo "# Guide content changelog"
+              echo
+              cat /tmp/changelog-entry.md
+            } > CHANGELOG.md
+          fi
+
+      - name: Commit backup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backups CHANGELOG.md
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: snapshot guide content ${GITHUB_SHA:0:7}"
+          git push

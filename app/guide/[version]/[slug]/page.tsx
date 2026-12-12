@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Arrow } from "@/components/workshop/icons";
 import { LessonHeading } from "@/components/workshop/lesson-heading";
 import { LessonInstructions } from "@/components/workshop/lesson-instructions";
+import { loadScreenshotsForStep } from "@/lib/guide-screenshots";
 import {
   GUIDE_VERSIONS,
   type GuideVersionId,
@@ -63,6 +64,7 @@ export default async function GuideVersionStepPage({
   const { step, number, total, previous, next } = navigation;
   const progress = Math.round((number / total) * 100);
   const versionMeta = GUIDE_VERSIONS[version];
+  const screenshots = loadScreenshotsForStep(version, step);
 
   return (
     <article className="lesson">
@@ -89,7 +91,11 @@ export default async function GuideVersionStepPage({
         versionLabel={versionMeta.label}
       />
       <div className="instructions">
-        <LessonInstructions step={step} version={version} />
+        <LessonInstructions
+          step={step}
+          version={version}
+          screenshots={screenshots}
+        />
       </div>
       <nav className="lesson-navigation" aria-label="Lesson navigation">
         {previous ? (

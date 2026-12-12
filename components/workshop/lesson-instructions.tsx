@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { type InstructionBlock, type Step } from "@/content/steps";
 import { instructionSectionId } from "@/lib/instruction-rail";
-import { loadGuideScreenshot } from "@/lib/guide-screenshots";
 import {
-  GUIDE_VERSIONS,
   type GuideVersionId,
   guideStepPath,
 } from "@/lib/workshop-versions";
@@ -30,25 +28,23 @@ const MEMEO_ROOT_COLOUR_VARIABLES_CSS = `:root {
 }
 `;
 
+export type InstructionScreenshotMap = Record<string, StaticImageData | null>;
+
 function Instruction({
-  version,
   stepSlug,
-  stepNumber,
   number,
   title,
+  screenshot,
   children,
   afterScreenshot,
 }: {
-  version: GuideVersionId;
   stepSlug: string;
-  stepNumber: number;
   number: string;
   title: string;
+  screenshot: StaticImageData | null;
   children: React.ReactNode;
   afterScreenshot?: React.ReactNode;
 }) {
-  const screenshot = loadGuideScreenshot(version, stepNumber, number);
-
   return (
     <section
       id={instructionSectionId(stepSlug, number)}
@@ -156,11 +152,9 @@ function InstructionCodeBlocks({
 function FinishInstructions({
   version,
   stepSlug,
-  stepNumber,
 }: {
   version: GuideVersionId;
   stepSlug: string;
-  stepNumber: number;
 }) {
   const isDom = version === "dom";
   const starterHref = isDom
@@ -184,11 +178,10 @@ function FinishInstructions({
         </p>
       </div>
       <Instruction
-        version={version}
         stepSlug={stepSlug}
-        stepNumber={stepNumber}
         number="1"
         title="Make it yours: change the colours."
+        screenshot={null}
       >
         <InstructionParagraph
           text={
@@ -211,11 +204,10 @@ function FinishInstructions({
         </Tip>
       </Instruction>
       <Instruction
-        version={version}
         stepSlug={stepSlug}
-        stepNumber={stepNumber}
         number="2"
         title="Compare with the example."
+        screenshot={null}
       >
         <p>
           {isDom
@@ -224,11 +216,10 @@ function FinishInstructions({
         </p>
       </Instruction>
       <Instruction
-        version={version}
         stepSlug={stepSlug}
-        stepNumber={stepNumber}
         number="3"
         title="Optional: text-size slider."
+        screenshot={null}
       >
         <p>
           The finished Memeo app has a slider to resize the meme text. You do
@@ -260,24 +251,21 @@ function FinishInstructions({
 }
 
 function StandardInstructions({
-  version,
   step,
-  stepNumber,
+  screenshots,
 }: {
-  version: GuideVersionId;
   step: Step;
-  stepNumber: number;
+  screenshots: InstructionScreenshotMap;
 }) {
   return (
     <>
-      {step.instructions.map((block) => (
+      {step.instructions.map((block, index) => (
         <Instruction
-          key={block.title}
-          version={version}
+          key={block.id}
           stepSlug={step.slug}
-          stepNumber={stepNumber}
           number={block.number}
           title={block.title}
+          screenshot={screenshots[block.id] ?? null}
           afterScreenshot={
             block.tip || block.challenge ? (
               <>
@@ -291,8 +279,11 @@ function StandardInstructions({
             ) : null
           }
         >
-          {block.body.map((paragraph) => (
-            <InstructionParagraph key={paragraph} text={paragraph} />
+          {block.body.map((paragraph, paragraphIndex) => (
+            <InstructionParagraph
+              key={`${block.id}-p-${paragraphIndex}`}
+              text={paragraph}
+            />
           ))}
           <InstructionCodeBlocks
             code={block.code}
@@ -302,7 +293,9 @@ function StandardInstructions({
             <Explained>{renderInstructionText(block.explained)}</Explained>
           ) : null}
           {block.keyboardDiagram ? <KeyboardSymbolsDiagram /> : null}
-          {block.reveal ? <InstructionRevealAccordion reveal={block.reveal} /> : null}
+          {block.reveal ? (
+            <InstructionRevealAccordion reveal={block.reveal} />
+          ) : null}
           {block.link ? (
             <InstructionLink
               href={block.link.href}
@@ -319,27 +312,14 @@ function StandardInstructions({
 export function LessonInstructions({
   step,
   version,
+  screenshots = {},
 }: {
   step: Step;
   version: GuideVersionId;
+  screenshots?: InstructionScreenshotMap;
 }) {
-  const stepList = GUIDE_VERSIONS[version].steps;
-  const stepNumber = stepList.findIndex((item) => item.slug === step.slug) + 1;
-
   if (step.variant === "finish") {
-    return (
-      <FinishInstructions
-        version={version}
-        stepSlug={step.slug}
-        stepNumber={stepNumber}
-      />
-    );
+    return <FinishInstructions version={version} stepSlug={step.slug} />;
   }
-  return (
-    <StandardInstructions
-      version={version}
-      step={step}
-      stepNumber={stepNumber}
-    />
-  );
+  return <StandardInstructions step={step} screenshots={screenshots} />;
 }

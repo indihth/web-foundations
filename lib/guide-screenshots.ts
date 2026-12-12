@@ -1,4 +1,9 @@
 import type { StaticImageData } from "next/image";
+import {
+  isGuideEntityId,
+  parseScreenshotStem,
+  screenshotStem,
+} from "@/lib/guide-ids";
 import type { GuideVersionId } from "@/lib/workshop-versions";
 
 // Do not use `import: "default"`. A production Turbopack build renames that
@@ -56,6 +61,10 @@ for (const [filePath, moduleValue] of Object.entries(screenshotModules).sort(
   const version = parts[parts.length - 2];
   const filename = parts[parts.length - 1] ?? "";
   const stem = filename.replace(/\.[^.]+$/, "");
+  if (!parseScreenshotStem(stem)) {
+    // Ignore leftover order-based or unrelated files (e.g. finish-step orphans).
+    continue;
+  }
   const key = `${version}/${stem}`;
   if (!byVersionAndStem.has(key)) {
     byVersionAndStem.set(key, image);
@@ -64,15 +73,27 @@ for (const [filePath, moduleValue] of Object.entries(screenshotModules).sort(
 
 export function loadGuideScreenshot(
   version: GuideVersionId,
-  stepNumber: number,
-  instructionNumber: string,
+  stepId: string,
+  instructionId: string,
 ): StaticImageData | null {
-  if (!Number.isInteger(stepNumber) || stepNumber < 1) {
-    return null;
-  }
-  if (!/^\d+$/.test(instructionNumber)) {
+  if (!isGuideEntityId(stepId) || !isGuideEntityId(instructionId)) {
     return null;
   }
 
-  return byVersionAndStem.get(`${version}/${stepNumber}-${instructionNumber}`) ?? null;
+  return (
+    byVersionAndStem.get(
+      `${version}/${screenshotStem(stepId, instructionId)}`,
+    ) ?? null
+  );
+}
+
+export function loadScreenshotsForStep(
+  version: GuideVersionId,
+  step: { id: string; instructions: Array<{ id: string }> },
+): Record<string, StaticImageData | null> {
+  const screenshots: Record<string, StaticImageData | null> = {};
+  for (const block of step.instructions) {
+    screenshots[block.id] = loadGuideScreenshot(version, step.id, block.id);
+  }
+  return screenshots;
 }
