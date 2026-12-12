@@ -4,10 +4,15 @@ on:
   push:
     branches: [main]
     paths:
-      - "content/**"
+      - "content/helpers-steps.json"
+      - "content/dom-steps.json"
 
 permissions:
   contents: write
+
+concurrency:
+  group: content-backup
+  cancel-in-progress: false
 
 jobs:
   snapshot:
@@ -16,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Snapshot changed guide JSON + changelog
         env:
@@ -24,6 +30,7 @@ jobs:
           set -euo pipefail
           SHORT_SHA="${GITHUB_SHA:0:7}"
           STAMP="$(date -u +%Y-%m-%d-%H%M%S)-${SHORT_SHA}"
+          BACKUPS_DIR="backups/${STAMP}"
           SUBJECT="$(git log -1 --pretty=%s)"
 
           if [ -z "${BEFORE:-}" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
@@ -38,8 +45,8 @@ jobs:
           COPIED=""
           for f in content/helpers-steps.json content/dom-steps.json; do
             if printf '%s\n' "$CHANGED" | grep -qx "$f"; then
-              mkdir -p "backups/${STAMP}"
-              cp "$f" "backups/${STAMP}/"
+              mkdir -p "${BACKUPS_DIR}"
+              cp "$f" "${BACKUPS_DIR}/"
               COPIED="${COPIED:+$COPIED, }$(basename "$f")"
             fi
           done
@@ -49,12 +56,14 @@ jobs:
             exit 0
           fi
 
+          echo "Wrote snapshot to ${BACKUPS_DIR}/ (${COPIED})"
+
           {
             echo "## $(date -u +'%Y-%m-%d %H:%M') UTC — ${SHORT_SHA}"
             echo
             echo "- Commit: ${SUBJECT}"
             echo "- Files: ${COPIED}"
-            echo "- Snapshot: backups/${STAMP}/"
+            echo "- Snapshot: ${BACKUPS_DIR}/"
             echo
           } > /tmp/changelog-entry.md
 
@@ -73,11 +82,15 @@ jobs:
             } > CHANGELOG.md
           fi
 
+          # Expose for the commit step
+          echo "BACKUPS_DIR=${BACKUPS_DIR}" >> "$GITHUB_ENV"
+
       - name: Commit backup
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add backups CHANGELOG.md
+          git add backups/ CHANGELOG.md
           git diff --staged --quiet && exit 0
           git commit -m "chore: snapshot guide content ${GITHUB_SHA:0:7}"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
