@@ -1,0 +1,735 @@
+[
+  {
+    "slug": "set-up-p5",
+    "title": "Set up p5.js",
+    "summary": "Create an account and save your own copy of the workshop template.",
+    "kicker": "Starter file",
+    "intro": "Create a p5.js account and save your own copy of the workshop template.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Create a p5.js account.",
+        "body": [
+          "Sign up for a free account on the p5.js web editor. You do not need to verify your email to use it in class."
+        ],
+        "link": {
+          "href": "https://editor.p5js.org/signup",
+          "label": "Open the p5.js sign-up page"
+        },
+        "tip": "Write down your username and password so you can log in again at home.",
+        "id": "i_547054e9"
+      },
+      {
+        "number": "2",
+        "title": "Save a copy of the template.",
+        "body": [
+          "Open the workshop template sketch, then choose File → Save. p5.js saves a copy and adds “Copy” to the name. You can rename the sketch to whatever you like."
+        ],
+        "link": {
+          "href": "https://editor.p5js.org/indihth/sketches/qt4g9h3-V",
+          "label": "Open the template sketch",
+          "note": "You are opening a starter file to copy, not the finished website."
+        },
+        "id": "i_1db982e9"
+      }
+    ],
+    "id": "s_035186c2"
+  },
+  {
+    "slug": "keyboard-symbols",
+    "title": "Find symbols on your keyboard",
+    "summary": "Locate the punctuation you'll type for HTML tags and attributes.",
+    "kicker": "Before you code",
+    "intro": "HTML uses a small set of punctuation marks. Find them on your keyboard now so you are not hunting for keys during the build.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Learn the names.",
+        "body": [
+          "Angle brackets: `<` and `>`. They wrap HTML tags, like `<header>` and `</header>`.",
+          "Square brackets: `[` and `]`. You may see them in code or URLs later.",
+          "Curly braces: `{` and `}`. The finished Memeo page uses them in the hero text.",
+          "Quotation marks: `\"` and `\"`. They wrap attribute values, like `class=\"logo\"`."
+        ],
+        "id": "i_54b7644b"
+      },
+      {
+        "number": "2",
+        "title": "Find the keys.",
+        "body": [
+          "The diagram shows a UK English keyboard. Highlighted keys are the ones you need. On UK layouts, double quote is Shift + 2, not Shift + the @ key."
+        ],
+        "keyboardDiagram": true,
+        "tip": "Laptop keys vary slightly by model. If yours looks different, ask your lecturer to point out the same symbols.",
+        "id": "i_ceacfcde"
+      }
+    ],
+    "id": "s_f9925e18"
+  },
+  {
+    "slug": "explore-your-sketch",
+    "title": "Explore your sketch",
+    "summary": "Find the files you will edit and preview the blank starter page.",
+    "kicker": "Starter file",
+    "intro": "Before you type HTML, get to know the sketch you saved: which files are yours to change and how to preview the page.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Meet the files in your sketch.",
+        "body": [
+          "Expand the file list on the left and look through the files. Can you tell what they generally do?",
+          "The `index.html` file is set up with what we need to start. The `<body>` of the page is empty, this is where we'll be adding code to build the page.",
+          "We'll be looking at `sketch.js` later in the session."
+        ],
+        "tip": "You will edit `index.html` and `sketch.js` only. Leave `setup()` and `noCanvas()` in sketch.js alone: without `noCanvas()`, p5 would add a blank canvas on top of your page.",
+        "id": "i_98ed365a"
+      },
+      {
+        "number": "2",
+        "title": "Preview the starter page.",
+        "body": [
+          "Clicking the play button gives you a preview of the `index.html` file."
+        ],
+        "tip": "The keyboard shortcut for the play button is Ctrl + Enter on Windows and Cmd + Enter on Mac. Save and refresh after every change from here on.",
+        "id": "i_89096ca2"
+      }
+    ],
+    "id": "s_0bce3089"
+  },
+  {
+    "slug": "add-the-banner",
+    "title": "Add the banner",
+    "summary": "Type the top message bar in HTML only.",
+    "kicker": "Build your page",
+    "intro": "We'll be building the page from the top down, this is how html is loaded.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Type the banner inside body.",
+        "body": [
+          "Open your `index.html` file and find the section that says `code starts here` and type out the following code."
+        ],
+        "code": {
+          "label": "HTML · index.html",
+          "source": "<p>Memeo is <u>free</u>, no sign-up, and runs entirely in your browser.</p>",
+          "copyable": false
+        },
+        "codeSecondary": {
+          "label": "HTML · where to type",
+          "source": "  <!-- ========== code starts here ========== -->\n\n  // New code here\n\n  <!-- ========== code ends here ========== -->",
+          "copyable": false,
+          "highlights": [
+            "// New code here"
+          ]
+        },
+        "id": "i_8b579192"
+      },
+      {
+        "number": "2",
+        "title": "Preview your changes.",
+        "body": [
+          "Preview the changes by playing the sketch (with the play button or using the shortcut)."
+        ],
+        "id": "i_7018d1c8"
+      }
+    ],
+    "id": "s_d48c0821"
+  },
+  {
+    "slug": "add-the-header",
+    "title": "Add the header",
+    "summary": "Type the logo row in HTML only.",
+    "kicker": "Build your page",
+    "intro": "The header is typically the top of every website. This is where the navigation bar usually lives. Our site doesn't have a navigation bar but it does have a site title, so we'll add that here.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Type the header below the banner.",
+        "body": [
+          "Below your banner paragraph, type the header block."
+        ],
+        "code": {
+          "label": "HTML · index.html",
+          "source": "<header>\n  <div>memeo</div>\n  <div>Meme Generator</div>\n</header>",
+          "copyable": false
+        },
+        "codeSecondary": {
+          "label": "HTML · below your banner",
+          "source": "<p>...</p>\n\n  // New code here",
+          "copyable": false,
+          "highlights": [
+            "// New code here"
+          ]
+        },
+        "id": "i_ea88e8fa"
+      },
+      {
+        "number": "2",
+        "title": "Preview your changes.",
+        "body": [
+          "Preview your changes. Notice that the two new elements that sit inside the `<header>` tag are in a row, with a light border below. The template sketch we are using has some default styling already setup."
+        ],
+        "challenge": "Look through the files `style.css` and find where it says `header {` the code inside those curly braces is the styling that gets applied to the `<header>` tag. What is the styling applied to the `<header>` tag?",
+        "id": "i_5ed4c9a9"
+      }
+    ],
+    "id": "s_3ae09c1a"
+  },
+  {
+    "slug": "add-the-hero",
+    "title": "Add the hero",
+    "summary": "Copy the big headline section in HTML only.",
+    "kicker": "Build your page",
+    "intro": "The hero is the part of the site that you will notice first. It's to grab your attention and let you know what the site is about. Ours tells us we can make a meme and upload our own image.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Copy the hero section.",
+        "body": [
+          "Below the header, paste the hero section. The code here can be copied and directly pasted into your code."
+        ],
+        "explained": "A `<h>` tag stands for 'heading'. A `<h1>` is the top level heading, usually used for the site title or slogan. Notice that inside the 2nd `<h1>` there is `<span>!</span>`. A `<span>` is a generic tag we use to wrap around a part of text. We are using it style just the exclamation mark.",
+        "code": {
+          "label": "HTML · index.html",
+          "source": "<section>\n  <h1>Make it</h1>\n  <h1>a m<span>!</span>me.</h1>\n  <p><span>{</span> Upload a picture, add your words, share the joke. <span>}</span></p>\n</section>",
+          "copyable": true
+        },
+        "codeSecondary": {
+          "label": "HTML · below your header",
+          "source": "</header>\n\n  // New code here",
+          "copyable": false,
+          "highlights": [
+            "// New code here"
+          ]
+        },
+        "id": "i_0051cea4"
+      },
+      {
+        "number": "2",
+        "title": "Check your page so far.",
+        "body": [
+          "This is what our page should look like so far."
+        ],
+        "tip": "If something looks wrong, check that each closing tag matches its opening tag.",
+        "id": "i_f25ffa1a"
+      }
+    ],
+    "id": "s_a0ce916a"
+  },
+  {
+    "slug": "add-css-classes",
+    "title": "Add CSS classes",
+    "summary": "Connect your HTML to the provided stylesheet.",
+    "kicker": "Build your page",
+    "intro": "Until now, the page has looked quite plain. Now we're going to add some styling to some of our elements.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Find the banner styles.",
+        "body": [
+          "The style rules have already been written and are stored in the style.css file. Open the file and find the class for `.banner`."
+        ],
+        "tip": "Use Ctrl + F to search the file for the text `.banner`",
+        "id": "i_7d55d744"
+      },
+      {
+        "number": "2",
+        "title": "Add the banner class.",
+        "body": [
+          "Now we need to add the style classes to our HTML elements. We do this by adding `class=\"myClassName\"`, replace 'myClassName' with the real name of the class. Classes are always added in the open tag of an element.",
+          "Return to your `index.html` file and add the class 'banner' to the banner `<p>` tag."
+        ],
+        "code": {
+          "label": "HTML · index.html",
+          "source": "<p class=\"banner\">Memeo is <u>free</u>, no sign-up, and runs entirely in your browser.</p>",
+          "copyable": false,
+          "highlights": [
+            "class=\"banner\""
+          ]
+        },
+        "id": "i_e68ba371"
+      },
+      {
+        "number": "3",
+        "title": "Classes on the header.",
+        "body": [
+          "On the first div in the header, add class=\"logo\". On the second div, add class=\"pill\"."
+        ],
+        "code": {
+          "label": "HTML · index.html",
+          "source": "<header>\n  <div class=\"logo\">memeo</div>\n  <div class=\"pill\">Meme Generator</div>\n</header>",
+          "copyable": false,
+          "highlights": [
+            "class=\"logo\"",
+            "class=\"pill\""
+          ]
+        },
+        "id": "i_708a3020"
+      },
+      {
+        "number": "4",
+        "title": "Classes on the hero.",
+        "body": [
+          "Add class=\"hero\" on the section. Add hero-right on the second h1, hero-note on the paragraph, and brace on each span around the curly brackets."
+        ],
+        "code": {
+          "label": "HTML · index.html",
+          "source": "<section class=\"hero\">\n  <h1>Make it</h1>\n  <h1 class=\"hero-right\">a m<span>!</span>me.</h1>\n  <p class=\"hero-note\"><span class=\"brace\">{</span> Upload a picture, add your words, share the joke. <span class=\"brace\">}</span></p>\n</section>",
+          "copyable": false,
+          "highlights": [
+            "class=\"hero\"",
+            "class=\"hero-right\"",
+            "class=\"hero-note\"",
+            "class=\"brace\"",
+            "class=\"brace\""
+          ]
+        },
+        "id": "i_b35eccbd"
+      },
+      {
+        "number": "5",
+        "title": "Preview and compare.",
+        "body": [
+          "Preview work and check against the example website. If something isn't displaying as it should, check the class name is correct and that it's added to the correct element."
+        ],
+        "id": "i_312f2639"
+      }
+    ],
+    "id": "s_51690ff0"
+  },
+  {
+    "slug": "add-the-preview",
+    "title": "Add the preview",
+    "summary": "Add the preview card and wire up the sample image.",
+    "kicker": "Build your page",
+    "intro": "Now we'll add a place for our image to be previewed on our page. We'll look at a new tag for images, `<img>` and what that tag requires.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Copy the preview block.",
+        "body": [
+          "Below the hero, paste this code block."
+        ],
+        "code": {
+          "label": "HTML · index.html",
+          "source": "<main>\n  <section class=\"card\">\n    <p class=\"label\">Preview</p>\n\n    <div class=\"preview\">\n      <img src=\"\" alt=\"Your meme\">\n    </div>\n  </section>\n</main>",
+          "copyable": true
+        },
+        "codeSecondary": {
+          "label": "HTML · below your hero",
+          "source": "</section>\n\n  // New code here",
+          "copyable": false,
+          "highlights": [
+            "// New code here"
+          ]
+        },
+        "id": "i_e785b998"
+      },
+      {
+        "number": "2",
+        "title": "What goes in src?",
+        "body": [
+          "Notice the `<img>` tag attributes here, `src=\"\"` and `alt=\"Your meme\"`. What might these mean?"
+        ],
+        "reveal": {
+          "triggerLabel": "Show the answer",
+          "hideLabel": "Hide the answer",
+          "body": [
+            "'src' stands for source, where the image comes from. It takes the 'path', the address of where the file lives on your computer, or a URL. You can display almost any image you can find on the internet here, if you find the proper URL. For now, we'll use a website that provides sample images for developers. It'll return a new image every time you refresh the page.",
+            "Paste this URL inside the 'src' attribute: `https://picsum.photos/200`. Your code should now look like this:"
+          ],
+          "code": {
+            "label": "HTML · the img line",
+            "source": "<img src=\"https://picsum.photos/200\" alt=\"Your meme\">",
+            "copyable": false,
+            "highlights": [
+              "https://picsum.photos/200"
+            ]
+          }
+        },
+        "id": "i_fea2008d"
+      },
+      {
+        "number": "3",
+        "title": "Preview the image.",
+        "body": [
+          "Preview the changes. If you don't see an image, check that the full URL was pasted inside the src quotes `\" \"`. Does your 'src' attribute have the equals? `src=\"\"`? Do you have the closing `>` ?"
+        ],
+        "id": "i_31ed7601"
+      }
+    ],
+    "id": "s_86527318"
+  },
+  {
+    "slug": "add-top-text",
+    "title": "Add top text",
+    "summary": "Add a text input with a label.",
+    "kicker": "Build your page",
+    "intro": "This step introduces a few more new tags. These are used for creating forms in HTML and are used extensively in web development.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Add the top text field.",
+        "body": [
+          "To create a text input field, we need two things. A label for the input and the input itself (the box you type into). The `<label>` tag takes the attribute `for=\"\"`, this ties it to the correct input.",
+          "Paste this block of code directly below the starting `<main>` tag, above your preview card."
+        ],
+        "code": {
+          "label": "HTML · index.html",
+          "source": "<section class=\"card\">\n  <label for=\"top\">Top text</label>\n  <input id=\"top\" type=\"text\" placeholder=\"When the code finally runs\">\n</section>",
+          "copyable": true
+        },
+        "codeSecondary": {
+          "label": "HTML · below your hero, above the preview",
+          "source": "</section>\n\n  // New code here",
+          "copyable": false,
+          "highlights": [
+            "// New code here"
+          ]
+        },
+        "id": "i_c3c3bbc4"
+      },
+      {
+        "number": "2",
+        "title": "Preview changes and try the input.",
+        "body": [
+          "Preview your changes, your page should look like this now. The new input should be on the left, the image preview on the right. Try typing something into your new input."
+        ],
+        "id": "i_76b8a56c"
+      }
+    ],
+    "id": "s_0355caf3"
+  },
+  {
+    "slug": "read-the-text",
+    "title": "Read the text in JavaScript",
+    "summary": "Use sketch.js to read what the user types.",
+    "kicker": "Build your page",
+    "intro": "Moving on to Javascript! So far, we've only looked at HTML and CSS but now we're going to add some interactivity with Javascript. The web uses these three languages as the basis. HTML for structure, CSS for styling and JS for making the website actually do something.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Read the top text box.",
+        "body": [
+          "Open the file `sketch.js`. There are two functions already setup, `setup()` and `draw()`. Inside `draw()`, in the area marked `code starts here`, add the following code."
+        ],
+        "code": {
+          "label": "JavaScript · sketch.js · inside draw()",
+          "source": "let topText = topWords();\nconsole.log(topText);",
+          "copyable": false
+        },
+        "explained": "Pay attention to the case of the variable names and functions. Code is case sensitive, so 'myVariable' is not the same as 'myvariable'.",
+        "id": "i_21594bdd"
+      },
+      {
+        "number": "2",
+        "title": "Watch the console.",
+        "body": [
+          "Run this code and type something into your input. Watch the 'Console' below your code editor. It will start printing out whatever you type. Now we have a way to store the top line text."
+        ],
+        "tip": "To stop the console from printing, press the 'Stop' button beside the 'Play' button.",
+        "id": "i_c0bbbf6f"
+      },
+      {
+        "number": "3",
+        "title": "Add the bottom text field in HTML.",
+        "body": [
+          "Back in your `index.html` file, add the HTML for the 2nd input field called 'bottom'. Add it between the previous `<input>` tag and the closing `</section>` tag."
+        ],
+        "code": {
+          "label": "HTML · where the bottom field goes",
+          "source": "<section class=\"card\">\n  <label for=\"top\">Top text</label>\n  <input id=\"top\" type=\"text\" placeholder=\"When the code finally runs\">\n\n  <label for=\"bottom\">Bottom text</label>\n<input id=\"bottom\" type=\"text\" placeholder=\"And you still do not know why\">\n</section>",
+          "copyable": false,
+          "highlights": [
+            " <label for=\"bottom\">Bottom text</label>\n<input id=\"bottom\" type=\"text\" placeholder=\"And you still do not know why\">"
+          ]
+        },
+        "id": "i_087eaecf"
+      },
+      {
+        "number": "4",
+        "title": "Read both text boxes.",
+        "body": [
+          "Try editing the `sketch.js` file to print out the bottom text as well as the top. Just like with `topWords()` there's a function called `bottomWords()`. How would you print the bottom text to the console as well?"
+        ],
+        "codeSecondary": {
+          "label": "JavaScript · sketch.js · inside draw()",
+          "source": "function draw() {\n  // ============================================\n  // code starts here\n  // ============================================\n\n  // New code here\n\n  // ============================================\n  // code ends here\n  // ============================================\n}",
+          "copyable": false,
+          "highlights": [
+            "// New code here"
+          ]
+        },
+        "id": "i_94e72cd9"
+      }
+    ],
+    "id": "s_badbaffd"
+  },
+  {
+    "slug": "write-on-image",
+    "title": "writeOnImage",
+    "summary": "Call the helper that puts your text on the picture.",
+    "kicker": "Build your page",
+    "intro": "Time to make the text display on our image. A function called `writeOnImage()` will do this for us.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Calling a function with arguments.",
+        "body": [
+          "You have already called functions like `topWords()` and `console.log(something)`. The values inside the parentheses are arguments, information you pass in so the function can use it.",
+          "`writeOnImage()` takes arguments too. It uses them to put your meme text on the picture: first the top line, then the bottom line. You will add a third argument for text size later.",
+          "In `draw()` you already read the inputs into variables. When you call `writeOnImage(...)`, what should you put inside the parentheses?"
+        ],
+        "code": {
+          "label": "JavaScript · calling writeOnImage",
+          "source": "writeOnImage(top, bottom, size);",
+          "copyable": false,
+          "highlights": [
+            "top",
+            "bottom",
+            "size"
+          ]
+        },
+        "id": "i_3587f4be"
+      },
+      {
+        "number": "2",
+        "title": "Call writeOnImage.",
+        "body": [
+          "Inside `draw()`, after your two variables, call `writeOnImage` with those variables as arguments, in the same order as the parameters: top text first, then bottom text.",
+          "Remove the `console.log` lines, we do not need them anymore."
+        ],
+        "reveal": {
+          "triggerLabel": "Show the answer",
+          "hideLabel": "Hide the answer",
+          "body": [
+            "Your `draw()` code should look like this:"
+          ],
+          "code": {
+            "label": "JavaScript · sketch.js · inside draw()",
+            "source": "let topText = topWords();\nlet bottomText = bottomWords();\n\nwriteOnImage(topText, bottomText);",
+            "copyable": false
+          }
+        },
+        "id": "i_5681fcd0"
+      },
+      {
+        "number": "3",
+        "title": "Add the meme lines in HTML.",
+        "body": [
+          "Inside your preview div, below the img, add two empty p elements. Use the class names below so style.css can position the meme text.",
+          "What will these `<p>` elements do here?"
+        ],
+        "code": {
+          "label": "HTML · index.html · inside .preview",
+          "source": "<div class=\"preview\">\n  <img src=\"https://picsum.photos/200\" alt=\"Your meme\">\n\n  <p class=\"meme-top\"></p>\n  <p class=\"meme-bottom\"></p>\n\n</div>",
+          "copyable": false,
+          "highlights": [
+            "meme-top",
+            "meme-bottom"
+          ]
+        },
+        "id": "i_ccee8797"
+      },
+      {
+        "number": "4",
+        "title": "Try it.",
+        "body": [
+          "Run the changes. What happens when you write in the input fields now? Are they working? Why not?"
+        ],
+        "id": "i_df201a5a"
+      }
+    ],
+    "id": "s_0a3caa21"
+  },
+  {
+    "slug": "add-preview-overlays",
+    "title": "Name the meme lines",
+    "summary": "Add ids on the overlay paragraphs so writeOnImage can find them.",
+    "kicker": "Build your page",
+    "intro": "writeOnImage() is running, and the paragraphs are on the page. The program still needs ids on those tags so JavaScript can find them.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Why the words did not show.",
+        "body": [
+          "The p tags are in the right place, but writeOnImage() looks them up by id. Without matching ids, it has nothing to update."
+        ],
+        "challenge": "Can you figure out which ids to add? Check helpers.js or the next reveal if you are stuck.",
+        "id": "i_a9f0bb04"
+      },
+      {
+        "number": "2",
+        "title": "Add ids on the p tags.",
+        "body": [
+          "Update both meme paragraphs so each has an id as well as its class."
+        ],
+        "reveal": {
+          "triggerLabel": "Show the answer",
+          "hideLabel": "Hide the answer",
+          "body": [
+            "Add id=\"meme-top\" on the top line and id=\"meme-bottom\" on the bottom line. The class names stay the same."
+          ],
+          "code": {
+            "label": "HTML · both p tags · inside .preview",
+            "source": "      <p id=\"meme-top\" class=\"meme-top\"></p>\n      <p id=\"meme-bottom\" class=\"meme-bottom\"></p>",
+            "copyable": true,
+            "highlights": [
+              "id=\"meme-top\"",
+              "id=\"meme-bottom\""
+            ]
+          }
+        },
+        "id": "i_ca479c5d"
+      },
+      {
+        "number": "3",
+        "title": "Try it again.",
+        "body": [
+          "Save and refresh. Type in the top and bottom boxes. Words should appear on the image."
+        ],
+        "id": "i_e9e8fd5c"
+      }
+    ],
+    "id": "s_d814dc95"
+  },
+  {
+    "slug": "add-upload",
+    "title": "Add upload",
+    "summary": "Add the upload control and try choosing a photo.",
+    "kicker": "Build your page",
+    "intro": "We want to upload our own image and replace the sample image. To do this, we need to add a button to upload the image.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Copy the upload control.",
+        "body": [
+          "At the top of the form card, above the top text label, paste the upload block."
+        ],
+        "code": {
+          "label": "HTML · index.html",
+          "source": "<label class=\"upload\">\n  <input id=\"photo\" type=\"file\" accept=\"image/*\">\n  Upload image ↑\n</label>",
+          "copyable": true
+        },
+        "codeSecondary": {
+          "label": "HTML · top of your form card",
+          "source": "<section class=\"card\">\n\n  // New code here\n\n  <label for=\"top\">Top text</label>",
+          "copyable": false,
+          "highlights": [
+            "// New code here"
+          ]
+        },
+        "id": "i_0b6b1bab"
+      },
+      {
+        "number": "2",
+        "title": "Refresh and upload.",
+        "body": [
+          "Save and refresh the page so helpers.js can find the new input. Choose an image from your computer.",
+          "The sample picture in the preview does not change. Why do you think that is?"
+        ],
+        "challenge": "Try and get the upload image to display... it's the same issue we had when trying to display the text. Check the `<img>` tag, what's missing?",
+        "id": "i_620bc73e"
+      },
+      {
+        "number": "3",
+        "title": "Try upload again.",
+        "body": [
+          "Save and refresh. Choose an image again. It should replace the sample in the preview."
+        ],
+        "reveal": {
+          "triggerLabel": "Reveal previous answer",
+          "hideLabel": "Hide the answer",
+          "body": [
+            "Add id=\"preview\" on the img inside your preview div. Keep the same src value you added earlier."
+          ],
+          "code": {
+            "label": "HTML · the img line · inside .preview",
+            "source": "<img id=\"preview\" src=\"https://picsum.photos/200\" alt=\"Your meme\">",
+            "copyable": true,
+            "highlights": [
+              "id=\"preview\""
+            ]
+          }
+        },
+        "id": "i_b344f02b"
+      }
+    ],
+    "id": "s_0ee5202e"
+  },
+  {
+    "slug": "keep-going",
+    "title": "Keep going",
+    "summary": "What to try after the workshop.",
+    "kicker": "Finish & explore",
+    "intro": "What to try after the workshop.",
+    "variant": "finish",
+    "instructions": [],
+    "id": "s_9549fe36"
+  },
+  {
+    "slug": "add-text-size",
+    "title": "Extra: Add Text Size",
+    "summary": "Optional: add a size slider and resize the meme text.",
+    "kicker": "Extra activity",
+    "intro": "The main workshop is done. If you want to go further, the finished Memeo app also has a text-size slider. You already know how to add inputs and read them in sketch.js, see if you can wire this one up.",
+    "variant": "standard",
+    "instructions": [
+      {
+        "number": "1",
+        "title": "Plan a slider.",
+        "body": [
+          "In the form card, under the bottom text field, add another input. HTML has an input type for sliders: use `type=\"range\"`. Range inputs also take `min` and `max` attributes to set the smallest and largest values."
+        ],
+        "tip": "Check the W3Schools reference for HTML inputs: https://www.w3schools.com/tags/att_input_type_range.asp",
+        "id": "i_34af5281"
+      },
+      {
+        "number": "2",
+        "title": "Find fontSize().",
+        "body": [
+          "Open `fontSize()` in `helpers.js`. It reads a slider on the page. Which `id` does it look for? Your new input needs to match."
+        ],
+        "id": "i_ed260700"
+      },
+      {
+        "number": "3",
+        "title": "Use the size in draw().",
+        "body": [
+          "In `draw()`, inside the area marked `code starts here`, call `fontSize()` and save the result in a variable. Pass that number to `writeOnImage` as a third argument, after top text and bottom text. Keep your `topText` and `bottomText` variables."
+        ],
+        "codeSecondary": {
+          "label": "JavaScript · sketch.js · inside draw()",
+          "source": "function draw() {\n  // ============================================\n  // code starts here\n  // ============================================\n\n  // New code here\n\n  // ============================================\n  // code ends here\n  // ============================================\n}",
+          "copyable": false,
+          "highlights": [
+            "// New code here"
+          ]
+        },
+        "id": "i_d45676b6"
+      },
+      {
+        "number": "4",
+        "title": "Try the slider.",
+        "body": [
+          "Preview your page and move the slider. Do the words on the image change size?"
+        ],
+        "id": "i_47673ab6"
+      }
+    ],
+    "id": "s_705242dd"
+  }
+]
