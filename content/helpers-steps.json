@@ -22,7 +22,7 @@
       },
       {
         "number": "2",
-        "title": "Save a copy of the template.",
+        "title": "Create a duplicate of the template.",
         "body": [
           "Open the workshop template sketch, then choose File → Save. p5.js saves a copy and adds “Copy” to the name. You can rename the sketch to whatever you like."
         ],
